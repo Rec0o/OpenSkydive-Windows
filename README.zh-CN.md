@@ -71,7 +71,7 @@ dsh plugin --profile web add github:cyanseek/OpenSkydive-Windows#main
 
 ### 4. Dive 模式按钮（DSH 客户端插件）
 
-`integrations/dsh-dive-mode/` 给 DeepSeek Harness 的聊天栏工具行加一个小按钮 **Dive**，位置就在模型选择器左边。它自己不移动鼠标：点一下会向当前会话发一条「请切换到 OpenSkydive 驱动器」的请求，按钮亮成青蓝色；再点一下发退出请求，连按两次 `Esc` 也会让指示熄灭。本地安装：`plugin_manager install_bundle target="<integrations/dsh-dive-mode 的绝对路径>"`。详见 [README](integrations/dsh-dive-mode/README.md)。
+`integrations/dsh-dive-mode/` 给 DeepSeek Harness 的聊天栏工具行加一个小按钮 **Dive**，位置就在模型选择器左边。它是**全局持久开关，不发送聊天消息**：点一下切换宿主端状态文件（`~/.dsh/dive-mode.json`，重启后保持，所有窗口共用）。开启时宿主在系统提示里挂上一段全局说明——所有会话和子代理默认用 OpenSkydive（`openskydive_*`）工具做桌面操作，并用 `openskydive_session` 汇报进度；仅保留 DSH 自带 `desktop_look` 作为截图例外。关闭即移除该说明。按钮开启时变青蓝（每 2.5 秒同步状态）。本地安装：`plugin_manager install_bundle target="<integrations/dsh-dive-mode 的绝对路径>"`。详见 [README](integrations/dsh-dive-mode/README.md)。
 
 ### 不再和 Codex / AI 抢鼠标抢画面：后台零鼠标运行 + 分屏隔离 + 双透明度进度条
 

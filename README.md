@@ -71,7 +71,7 @@ dsh plugin --profile web add github:cyanseek/OpenSkydive-Windows#main
 
 ### 4. Dive mode button (DSH Client plugin)
 
-`integrations/dsh-dive-mode/` adds one small **Dive** button to DeepSeek Harness's composer toolbar, immediately left of the model selector. It does not move the mouse by itself: clicking it sends the agent a "switch to the OpenSkydive driver" request, turns cyan while active, and sends the matching stop request on a second click. Pressing `Esc` twice also clears its indicator. Install locally with `plugin_manager install_bundle target="<absolute path to integrations/dsh-dive-mode>"`; see its [README](integrations/dsh-dive-mode/README.md) for details and limits.
+`integrations/dsh-dive-mode/` adds one small **Dive** button to DeepSeek Harness's composer toolbar, immediately left of the model selector. It is a **global, persistent switch, not a chat message**: clicking it flips a Host-side state file (`~/.dsh/dive-mode.json`, survives restarts, shared by every window). While ON the Host registers a small system-prompt section so every session and subagent defaults to the OpenSkydive (`openskydive_*`) desktop driver and reports progress with `openskydive_session`; the built-in `desktop_look` stays as the only screenshot exception. Turning it OFF removes the section. The button turns cyan while active (polled every 2.5 s). Install locally with `plugin_manager install_bundle target="<absolute path to integrations/dsh-dive-mode>"`; see its [README](integrations/dsh-dive-mode/README.md) for details and limits.
 
 ### Stop AI from fighting you for your mouse and screen
 

@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-dive-mode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Dive mode toggle for DeepSeek Harness: a small composer button left of the model selector that asks the agent to switch to OpenSkydive as its desktop driver.",
+  "description": "Dive mode toggle for DeepSeek Harness: a small composer button left of the model selector that switches a persistent, host-wide default making every agent use OpenSkydive (openskydive_*) for desktop work. No chat message is sent.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js"
