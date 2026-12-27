@@ -69,6 +69,10 @@ dsh plugin --profile web add github:cyanseek/OpenSkydive-Windows#main
 
 [Full MCP tool table, background limits and safety boundaries](manual/windows.md#operate-from-gemini-deepseek-harness-dsh-codex-and-claude-mcp) · [Gemini CLI context guide](integrations/gemini-cli/GEMINI.md) · [Agent skill](skills/openskydive-windows/SKILL.md)
 
+### 4. Dive mode button (DSH Client plugin)
+
+`integrations/dsh-dive-mode/` adds one small **Dive** button to DeepSeek Harness's composer toolbar, immediately left of the model selector. It does not move the mouse by itself: clicking it sends the agent a "switch to the OpenSkydive driver" request, turns cyan while active, and sends the matching stop request on a second click. Pressing `Esc` twice also clears its indicator. Install locally with `plugin_manager install_bundle target="<absolute path to integrations/dsh-dive-mode>"`; see its [README](integrations/dsh-dive-mode/README.md) for details and limits.
+
 ### Stop AI from fighting you for your mouse and screen
 
 Tired of Codex or desktop agents hijacking your pointer and foreground editor? Start `OpenSkydive.Mcp.exe` with `--background` (or pass `mode: "background"` to `skydive_session` / `skydive_act`):

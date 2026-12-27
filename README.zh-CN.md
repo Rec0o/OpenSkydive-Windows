@@ -69,6 +69,10 @@ dsh plugin --profile web add github:cyanseek/OpenSkydive-Windows#main
 
 [完整 MCP 工具清单、后台边界与安全机制](manual/windows.zh-CN.md#通过-mcp-接入-geminideepseek-harness-dshcodex-与-claude) · [Gemini CLI 上下文说明](integrations/gemini-cli/GEMINI.md) · [智能体技能说明（英文）](skills/openskydive-windows/SKILL.md)
 
+### 4. Dive 模式按钮（DSH 客户端插件）
+
+`integrations/dsh-dive-mode/` 给 DeepSeek Harness 的聊天栏工具行加一个小按钮 **Dive**，位置就在模型选择器左边。它自己不移动鼠标：点一下会向当前会话发一条「请切换到 OpenSkydive 驱动器」的请求，按钮亮成青蓝色；再点一下发退出请求，连按两次 `Esc` 也会让指示熄灭。本地安装：`plugin_manager install_bundle target="<integrations/dsh-dive-mode 的绝对路径>"`。详见 [README](integrations/dsh-dive-mode/README.md)。
+
 ### 不再和 Codex / AI 抢鼠标抢画面：后台零鼠标运行 + 分屏隔离 + 双透明度进度条
 
 很多人在用 Codex 或桌面 Agent 时最大的痛点，就是 AI 一操作应用就抢走鼠标、弹到前台、画面闪动，或者压根不知道后台跑到第几步了。`v0.12.0` 提供完整的低干扰双轨方案：

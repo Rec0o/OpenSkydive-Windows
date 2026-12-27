@@ -1,0 +1,20 @@
+{
+  "name": "@local/dsh-dive-mode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dive mode toggle for DeepSeek Harness: a small composer button left of the model selector that asks the agent to switch to OpenSkydive as its desktop driver.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "README.md"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

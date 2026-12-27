@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-dive-mode
+      name: '@local/dsh-dive-mode'
